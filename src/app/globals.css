@@ -1,0 +1,110 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #f4f1ea;
+  --fg: #0e0e0e;
+  --muted: #7c766e;
+  --border: #d7d1c6;
+  --surface: #ece7dd;
+  --accent: #e4571e;
+}
+
+.dark {
+  --bg: #0e0e0e;
+  --fg: #f4f1ea;
+  --muted: #a8a29a;
+  --border: #2a2825;
+  --surface: #171615;
+  --accent: #e4571e;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg);
+  color: var(--fg);
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--fg);
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+html[lang="ar"] body {
+  font-family: var(--font-ibm-arabic), Tahoma, sans-serif;
+}
+
+html[lang="en"] body {
+  font-family: var(--font-inter), system-ui, sans-serif;
+}
+
+.font-editorial {
+  font-family: var(--font-anton), Impact, sans-serif;
+  letter-spacing: -0.02em;
+  line-height: 0.92;
+  text-transform: uppercase;
+}
+
+html[lang="ar"] .font-editorial {
+  font-family: var(--font-ibm-arabic), Tahoma, sans-serif;
+  font-weight: 700;
+  letter-spacing: 0;
+  line-height: 1.08;
+  text-transform: none;
+}
+
+/* Custom hairline scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #a8a29a66;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #e4571e;
+}
+
+/* Accessibility focus states */
+:focus-visible {
+  outline: 2px solid #e4571e;
+  outline-offset: 2px;
+}
+
+/* Skeleton shimmer */
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--surface) 25%,
+    var(--border) 50%,
+    var(--surface) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.6s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.hide-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
